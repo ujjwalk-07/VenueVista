@@ -1,0 +1,16 @@
+:root {
+  --bg-main: #0b0d10;
+  --bg-surface: #12161c;
+  --bg-card: #171b21;
+  --bg-card-hover: #1c2128;
+
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-highlight: rgba(255, 255, 255, 0.18);
+
+  --accent: #e5e7eb;
+  --accent-cyan: #22c1dc;
+
+  --text-main: #f5f5f5;
+  --text-muted: #9ca3af;
+  --text-dim: #6b7280;
+}

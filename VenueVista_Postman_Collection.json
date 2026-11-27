@@ -1,0 +1,520 @@
+{
+  "info": {
+    "_postman_id": "7f8b93c1-e3d4-4a25-b8a9-venuevista-2026",
+    "name": "VenueVista EventPro API Tests",
+    "description": "Comprehensive Postman Test Collection for VenueVista EventPro Ticketing & Venue Management Backend (Java 25, Spring Boot 4, Oracle DB/H2). Includes automated tests and assertions for all endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    },
+    {
+      "key": "latestBookingRef",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testBarcode",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Events API",
+      "item": [
+        {
+          "name": "Get All Events",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Returns list of events\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "    pm.expect(jsonData.length).to.be.above(0);",
+                  "    pm.expect(jsonData[0]).to.have.property('title');",
+                  "    pm.expect(jsonData[0]).to.have.property('venue');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["events"]
+            }
+          }
+        },
+        {
+          "name": "Filter Events by Genre (ROCK_POP)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"All returned events match genre ROCK_POP\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "    jsonData.forEach(function(ev) {",
+                  "        pm.expect(ev.genre).to.eql('ROCK_POP');",
+                  "    });",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events?genre=ROCK_POP",
+              "host": ["{{baseUrl}}"],
+              "path": ["events"],
+              "query": [
+                {
+                  "key": "genre",
+                  "value": "ROCK_POP"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Single Event by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Event ID 1 has valid media metadata\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.id).to.eql(1);",
+                  "    pm.expect(jsonData.title).to.include('Coldplay');",
+                  "    pm.expect(jsonData.performer).to.eql('Coldplay');",
+                  "    pm.expect(jsonData).to.have.property('baseTicketPrice');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["events", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Venues API",
+      "item": [
+        {
+          "name": "Get All Venues",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Returns list of premier venues\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "    pm.expect(jsonData.length).to.be.above(0);",
+                  "    pm.expect(jsonData[0]).to.have.property('stageType');",
+                  "    pm.expect(jsonData[0]).to.have.property('totalCapacity');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/venues",
+              "host": ["{{baseUrl}}"],
+              "path": ["venues"]
+            }
+          }
+        },
+        {
+          "name": "Get Venue Details by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Venue 1 is Starlight Grand Amphitheatre\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.id).to.eql(1);",
+                  "    pm.expect(jsonData.name).to.include('Starlight');",
+                  "    pm.expect(jsonData.city).to.eql('Los Angeles');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/venues/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["venues", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Seating Chart & Locking API",
+      "item": [
+        {
+          "name": "Get Seating Chart for Event",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Returns structured sections and seats\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('sections');",
+                  "    pm.expect(jsonData.sections).to.be.an('array');",
+                  "    pm.expect(jsonData.sections.length).to.be.above(0);",
+                  "    var firstSec = jsonData.sections[0];",
+                  "    pm.expect(firstSec).to.have.property('seats');",
+                  "    pm.expect(firstSec.seats[0]).to.have.property('status');",
+                  "    pm.expect(firstSec.seats[0]).to.have.property('calculatedPrice');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/seating/events/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["seating", "events", "1"]
+            }
+          }
+        },
+        {
+          "name": "Temporarily Lock Seats (5-min hold)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Seats successfully locked\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData.message).to.include('reserved');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"seatIds\": [7, 8],\n  \"durationSeconds\": 300\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/seating/lock",
+              "host": ["{{baseUrl}}"],
+              "path": ["seating", "lock"]
+            }
+          }
+        },
+        {
+          "name": "Release Locked Seats",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Seats successfully released\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"seatIds\": [7, 8]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/seating/release",
+              "host": ["{{baseUrl}}"],
+              "path": ["seating", "release"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Bookings & Ticketing API",
+      "item": [
+        {
+          "name": "Create Ticket Booking (VIP Addon)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Booking created with tickets & barcodes\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('bookingReference');",
+                  "    pm.expect(jsonData.paymentStatus).to.eql('PAID');",
+                  "    pm.expect(jsonData.tickets).to.be.an('array');",
+                  "    pm.expect(jsonData.tickets.length).to.eql(2);",
+                  "    ",
+                  "    // Save dynamic variables for downstream tests",
+                  "    pm.collectionVariables.set('latestBookingRef', jsonData.bookingReference);",
+                  "    if (jsonData.tickets.length > 0) {",
+                  "        pm.collectionVariables.set('testBarcode', jsonData.tickets[0].barcode);",
+                  "    }",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": 1,\n  \"customerName\": \"Alexander Wright\",\n  \"customerEmail\": \"alex.wright@hollywoodpress.com\",\n  \"customerPhone\": \"+1-310-555-0145\",\n  \"paymentMethod\": \"CREDIT_CARD\",\n  \"seatIds\": [5, 6],\n  \"vipAddon\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/bookings",
+              "host": ["{{baseUrl}}"],
+              "path": ["bookings"]
+            }
+          }
+        },
+        {
+          "name": "Get Booking by Reference",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Returns matching booking confirmation\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    var ref = pm.collectionVariables.get('latestBookingRef');",
+                  "    if (ref) {",
+                  "        pm.expect(jsonData.bookingReference).to.eql(ref);",
+                  "    }",
+                  "    pm.expect(jsonData).to.have.property('tickets');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bookings/{{latestBookingRef}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["bookings", "{{latestBookingRef}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Bookings by Customer Email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Returns array of customer bookings\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "    pm.expect(jsonData.length).to.be.above(0);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bookings/customer?email=victoria.sterling@hollywoodmedia.com",
+              "host": ["{{baseUrl}}"],
+              "path": ["bookings", "customer"],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "victoria.sterling@hollywoodmedia.com"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Gate Turnstile Scanner - Check-In by Barcode",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Turnstile admission granted\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData.message).to.include('checked in');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"barcode\": \"{{testBarcode}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/bookings/check-in",
+              "host": ["{{baseUrl}}"],
+              "path": ["bookings", "check-in"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Box Office Analytics API",
+      "item": [
+        {
+          "name": "Get Box Office Analytics Summary",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Analytics aggregations valid\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('totalGrossRevenue');",
+                  "    pm.expect(jsonData.totalGrossRevenue).to.be.above(0);",
+                  "    pm.expect(jsonData).to.have.property('totalTicketsSold');",
+                  "    pm.expect(jsonData).to.have.property('overallOccupancyPercentage');",
+                  "    pm.expect(jsonData).to.have.property('revenueByGenre');",
+                  "    pm.expect(jsonData).to.have.property('salesByTier');",
+                  "    pm.expect(jsonData).to.have.property('topGrossingEvents');",
+                  "    pm.expect(jsonData.topGrossingEvents).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "summary"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+<div class="app-layout">
+  <app-navbar></app-navbar>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <div class="footer-logo font-display">VenueVista EventPro</div>
+        <p class="footer-tagline">
+          Mission-critical ticketing, interactive seating charts &amp; box office analytics for media and live entertainment.
+        </p>
+        <div class="stack-tags">
+          <span class="stack-tag">Java 25</span>
+          <span class="stack-tag">Spring Boot 4</span>
+          <span class="stack-tag">Angular 19</span>
+          <span class="stack-tag">Oracle Database</span>
+          <span class="stack-tag">Hibernate JPA</span>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <div class="footer-links">
+          <span class="links-title">SYSTEM MODULES</span>
+          <a routerLink="/">Live Entertainment Shows</a>
+          <a routerLink="/seating">Interactive Seating Grid</a>
+          <a routerLink="/venues">Venue &amp; Stage Architect</a>
+          <a routerLink="/analytics">Box Office BI &amp; Reports</a>
+          <a routerLink="/check-in">Gate Barcode Turnstiles</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 VenueVista EventPro Systems. Designed for High-Throughput Media &amp; Entertainment Productions.</p>
+    </div>
+  </footer>
+</div>

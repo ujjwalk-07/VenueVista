@@ -1,0 +1,24 @@
+
+# Node.js / Angular
+frontend/node_modules/
+frontend/.angular/
+frontend/dist/
+frontend/coverage/
+
+# Java / Maven
+backend/target/
+
+# IDE files
+.idea/
+.vscode/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+# Private Oracle configuration
+backend/src/main/resources/application-oracle.properties
